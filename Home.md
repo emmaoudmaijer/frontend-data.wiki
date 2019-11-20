@@ -21,3 +21,5 @@ Om meer te weten over mijn concept en het proces zie: [Concept](https://github.c
 - http://bl.ocks.org/NPashaP/96447623ef4d342ee09b
 - http://bl.ocks.org/jonahwilliams/2f16643b999ada7b1909
 - https://wattenberger.com/blog/d3-interactive-charts
+- https://jsfiddle.net/n57ee84g/1/
+- https://www.youtube.com/watch?v=LO-8xiB3Z_Q
