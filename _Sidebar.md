@@ -2,9 +2,9 @@
 
 1. [Home](https://github.com/emmaoudmaijer/frontend-data/wiki/Home)
 
-2. [Concept en proces](https://github.com/emmaoudmaijer/frontend-data/wiki/Het-concept-en-proces)
+2. [Concept en proces](https://github.com/emmaoudmaijer/frontend-data/wiki/Concept-en-proces)
 
-3. [D3 toepassing interacties](https://github.com/emmaoudmaijer/frontend-data/wiki/D3)
+3. [D3 toepassing interacties](https://github.com/emmaoudmaijer/frontend-data/wiki/D3-toepassing-interactie)
 
 4. [Data uit Sparql](https://github.com/emmaoudmaijer/frontend-data/wiki/Data-uit-sparql)
 
