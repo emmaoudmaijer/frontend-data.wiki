@@ -1,0 +1,16 @@
+**Week 1**
+
+1. [Home](https://github.com/emmaoudmaijer/frontend-data/wiki/Home)
+
+2. [Concept en proces](https://github.com/emmaoudmaijer/frontend-data/wiki/Het-concept-en-proces)
+
+3. [D3 toepassing interacties](https://github.com/emmaoudmaijer/frontend-data/wiki/D3)
+
+4. [Data uit Sparql](https://github.com/emmaoudmaijer/frontend-data/wiki/Data-uit-sparql)
+
+5. [Week 1 Frontend data](https://github.com/emmaoudmaijer/frontend-data/wiki/Week1-frontend-data)
+
+6. [Week 2 Frontend data](https://github.com/emmaoudmaijer/frontend-data/wiki/Week2-frontend-data)
+
+7. [Reflectie](https://github.com/emmaoudmaijer/frontend-data/wiki/Reflectie)
+
