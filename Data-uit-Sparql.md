@@ -4,24 +4,28 @@ Nadat ik mijn concept voor de datavisualisatie had bepaald, begon ik met nadenke
 * Alle ruilmiddelen
 * Alle categorieën binnen de ruilmiddelen.
 
-Vervolgens moest ik gaan kijken hoe ik de data kon gaan ophalen.
+Vervolgens moest ik gaan kijken hoe ik de data kon gaan ophalen. Omdat ik natuurlijk een clickable bar chart wil gaan maken waarmee je een categorie verder kan klikken als je op 1 bar klikt, heb ik 2 queries nodig:
+* De subcategorieën van de ruilmiddelen
+* De subcategorieën daar weer van. (Nog een stapje lager)
 
 #### Hoe ga ik deze data ophalen?
 ![data uit sparql](images/sparql.png)
-Door middel van deze query heb ik data opgehaald uit SPARQL. 
+##### Query 1
+Door middel van deze query heb ik de eerste data opgehaald uit SPARQL. 
 
 ```js
-`PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+`
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX dc: <http://purl.org/dc/elements/1.1/>
 PREFIX dct: <http://purl.org/dc/terms/>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 PREFIX edm: <http://www.europeana.eu/schemas/edm/>
 PREFIX foaf: <http://xmlns.com/foaf/0.1/>
 
-SELECT ?cat ?catLabel (COUNT(?cho) AS ?choCount) 
+SELECT ?cat ?catLabel (COUNT(?cho) AS ?choCount) (SAMPLE(?afb) AS ?afbSample)
 WHERE {
-  # geef subtypes van ruilmiddelen
-  <https://hdl.handle.net/20.500.11840/termmaster12596> skos:narrower ?cat .
+<https://hdl.handle.net/20.500.11840/termmaster12591> skos:narrower/skos:narrower ?cat .
+
   ?cat skos:prefLabel ?catLabel .
 
   # geef de subcategorieen van ruilmiddelen
@@ -29,11 +33,16 @@ WHERE {
 
   # geef objecten bij de onderliggende types
   ?cho edm:object ?type . 
+  
+    ?cho edm:isShownBy ?afb .
   
 } GROUP BY ?cat ?catLabel
 `
 ```
 Ik haal hier de subcategorie op bij de ruilmiddelen die vallen onder geld. Zo heb ik 7 categorieën overgehouden met daarbinnen de ruilmiddelen.
+
+##### Query 2
+Met deze query haal ik de subcategorieën van de query hierboven op. Ik ga dus nog een stapje lager door een andere termmaster te gebruiken.
 ```js
 `
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
@@ -43,10 +52,10 @@ PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 PREFIX edm: <http://www.europeana.eu/schemas/edm/>
 PREFIX foaf: <http://xmlns.com/foaf/0.1/>
 
-SELECT ?cat ?catLabel (COUNT(?cho) AS ?choCount) 
+SELECT ?cat ?catLabel (COUNT(?cho) AS ?choCount) (SAMPLE(?afb) AS ?afbSample)
 WHERE {
-  # geef subtypes van ruilmiddelen
-  <https://hdl.handle.net/20.500.11840/termmaster12591> skos:narrower/skos:narrower ?cat .
+<https://hdl.handle.net/20.500.11840/termmaster12596> skos:narrower ?cat .
+
   ?cat skos:prefLabel ?catLabel .
 
   # geef de subcategorieen van ruilmiddelen
@@ -55,11 +64,15 @@ WHERE {
   # geef objecten bij de onderliggende types
   ?cho edm:object ?type . 
   
+    ?cho edm:isShownBy ?afb .
+  
 } GROUP BY ?cat ?catLabel
 `
 ```
+Nu heb ik dus twee queries. Deze kloppen beide, maar in mijn script is het netter als je deze kunt samenvoegen in 1 query, aangezien de queries bijna hetzelfde zijn behalve de termmaster en de categorieën. Om dit te realiseren heb ik de query uit elkaar gehaald zodat je drie variabelen hebt die de query maken, en zodat het middelste deel van de query kan aanpassen zodat ik de regel kan vervangen die anders is. 
 ```js
-`
+const url = "https://api.data.netwerkdigitaalerfgoed.nl/datasets/ivo/NMVW/services/NMVW-09/sparql"
+const queryStart = `
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX dc: <http://purl.org/dc/elements/1.1/>
 PREFIX dct: <http://purl.org/dc/terms/>
@@ -67,21 +80,47 @@ PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 PREFIX edm: <http://www.europeana.eu/schemas/edm/>
 PREFIX foaf: <http://xmlns.com/foaf/0.1/>
 
-SELECT ?herkomstSuper ?herkomstSuperLabel (COUNT(?cho) AS ?choCount) 
+SELECT ?cat ?catLabel (COUNT(?cho) AS ?choCount) (SAMPLE(?afb) AS ?afbSample)
 WHERE {
-  <https://hdl.handle.net/20.500.11840/termmaster12591> skos:narrower* ?type .
-  ?type skos:prefLabel ?typeLabel .
+`;
 
-  <https://hdl.handle.net/20.500.11840/termmaster2> skos:narrower ?herkomstSuper .
-  ?herkomstSuper skos:prefLabel ?herkomstSuperLabel .
+//geef subtypes van ruilmiddelen
+let termMaster = `
+  <https://hdl.handle.net/20.500.11840/termmaster12591> skos:narrower/skos:narrower ?cat .
+`;
 
-  ?herkomstSuper skos:narrower* ?herkomstSub .
-  ?herkomstSub skos:prefLabel ?herkomstSubLabel .
+const queryEnd = `
+  ?cat skos:prefLabel ?catLabel .
 
-  ?cho dct:spatial ?herkomstSub .
+  # geef de subcategorieen van ruilmiddelen
+  ?cat skos:narrower* ?type .
+
+  # geef objecten bij de onderliggende types
   ?cho edm:object ?type . 
   
-} GROUP BY ?herkomstSuper ?herkomstSuperLabel
+    ?cho edm:isShownBy ?afb .
+  
+} GROUP BY ?cat ?catLabel
+`;
 
-`
+let query = queryStart + termMaster + queryEnd;
+```
+Voor nu is dit de query waar de visualisatie mee begint, want dit zijn de subcategoriën van de ruilmiddelen. Om de bar chart te updaten als je er op klikt, moet ik het linkje bij de termmaster vervangen door het linkje van de andere query. Dat doe ik in een nieuwe functie 'click' binnenin de functie buildViz (het bouwen van de hele visualisatie)
+
+```js
+    categoryBar
+		  .on('click', function (actual, i, category) {
+
+			termMaster = `
+			<https://hdl.handle.net/20.500.11840/termmaster12596> skos:narrower ?cat .
+		  `;
+		  		  
+		  query = queryStart + termMaster + queryEnd;
+		  console.log(query);
+		  d3.select('svg').remove();
+		  var svg = d3.select("#container").append("svg").attr("width","960").attr("height", "600");
+		  inner = svg.append("g");
+
+		  Ruilmiddelperland()
+		})
 ```

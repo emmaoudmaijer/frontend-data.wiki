@@ -15,14 +15,15 @@ npm install d3
 
 ## D3 voorbeelden interactie:
 
-### Hover over een bar en zie een pop-up
+### Hover over een bar en zie een pop-up/tooltip
 ![voorbeeld](images/example.png)
 ```js
+
 ```
 **Bron:** 
 - https://wattenberger.com/blog/d3-interactive-charts
 
-### .
+### Doorklikken op een bar en zie de subcategorie/andere data.
 
 ## Bar chart opzet
 
