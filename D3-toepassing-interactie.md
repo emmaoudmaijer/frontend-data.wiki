@@ -18,22 +18,7 @@ npm install d3
 ### Hover over een bar en zie een pop-up/tooltip
 ![voorbeeld](images/example.png)
 ```js
-function Ruilmiddelperland() {
-	fetch(url + "?query=" + encodeURIComponent(query) + "&format=json") //omzetten naar json en geschikt maken voor de het ophalen uit browser
-		.then(data => data.json())
-		.then(json => {
-			const newResults = json.results.bindings
-				.map(result => {
-					return {
-						category: result.catLabel.value,
-						value: Number(result.choCount.value),
-						foto: result.afbSample.value
-					}
-				})
-				//console.log(foto)
-			bouwViz(newResults)
-		})
-}
+
 ```
 **Bron:** 
 - https://wattenberger.com/blog/d3-interactive-charts

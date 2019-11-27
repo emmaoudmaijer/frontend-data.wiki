@@ -26,7 +26,7 @@ Lees [Data uit sparql](https://github.com/emmaoudmaijer/frontend-data/wiki/Data-
 
 ### Uitwerking
 
- ![datavisualisatie](images/datavisualisatie.png)
+ ![datavisualisatie](images/bloggif_5dde7dd9700e8.gif)
 De datavisualisatie
 
  ![datavisualisatie](images/datavisualisatiehover.png)
