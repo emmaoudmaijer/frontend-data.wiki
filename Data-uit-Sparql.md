@@ -39,7 +39,29 @@ WHERE {
 } GROUP BY ?cat ?catLabel
 `
 ```
-Ik haal hier de subcategorie op bij de ruilmiddelen die vallen onder geld. Zo heb ik 7 categorieën overgehouden met daarbinnen de ruilmiddelen.
+Ik haal hier de subcategorie op bij de ruilmiddelen die vallen onder geld. Zo heb ik 7 categorieën overgehouden met daarbinnen de ruilmiddelen. Deze query ga ik omzetten naar json in een functie zodat ik de waardes en categorieën kan gebruiken
+
+```js
+function Ruilmiddelperland() {
+	fetch(url + "?query=" + encodeURIComponent(query) + "&format=json") //omzetten naar json en geschikt maken voor de het ophalen uit browser
+		.then(data => data.json())
+		.then(json => {
+			const newResults = json.results.bindings
+				.map(result => {
+					return {
+						category: result.catLabel.value,
+						value: Number(result.choCount.value),
+						foto: result.afbSample.value
+					}
+				})
+				//console.log(foto)
+			bouwViz(newResults)
+		})
+}
+```
+
+Als je nu in de console kijkt, krijg dit uit de query terug.
+![console](images/console1.png)
 
 ##### Query 2
 Met deze query haal ik de subcategorieën van de query hierboven op. Ik ga dus nog een stapje lager door een andere termmaster te gebruiken.
@@ -70,6 +92,10 @@ WHERE {
 `
 ```
 Nu heb ik dus twee queries. Deze kloppen beide, maar in mijn script is het netter als je deze kunt samenvoegen in 1 query, aangezien de queries bijna hetzelfde zijn behalve de termmaster en de categorieën. Om dit te realiseren heb ik de query uit elkaar gehaald zodat je drie variabelen hebt die de query maken, en zodat het middelste deel van de query kan aanpassen zodat ik de regel kan vervangen die anders is. 
+
+console:
+![console](images/console2.png)
+
 ```js
 const url = "https://api.data.netwerkdigitaalerfgoed.nl/datasets/ivo/NMVW/services/NMVW-09/sparql"
 const queryStart = `
