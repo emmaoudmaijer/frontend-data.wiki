@@ -9,7 +9,7 @@ Vervolgens moest ik gaan kijken hoe ik de data kon gaan ophalen. Omdat ik natuur
 * De subcategorieën daar weer van. (Nog een stapje lager)
 
 #### Hoe ga ik deze data ophalen?
-![data uit sparql](images/sparql.png)
+![data uit sparql](images/sparql-kopie.png)
 ##### Query 1
 Door middel van deze query heb ik de eerste data opgehaald uit SPARQL. 
 
