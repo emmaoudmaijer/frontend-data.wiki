@@ -29,7 +29,8 @@ Lees [Data uit sparql](https://github.com/emmaoudmaijer/frontend-data/wiki/Data-
  ![datavisualisatie](images/bloggif_5dde7dd9700e8.gif)
 De datavisualisatie
 
- ![datavisualisatie](images/datavisualisatiehover.png)
+![datavisualisatie](images/uitwerking-kopie.png)
+ ![datavisualisatie](images/uitwerking2-kopie.png)
 
  Om meer te weten over wat ik per dag heb gedaan zie: 
  * [Week 1](https://github.com/emmaoudmaijer/functional-programming/wiki/Week1-Functional-programming)
