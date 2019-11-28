@@ -10,6 +10,7 @@ Ik heb een aantal interacties/animaties verwerkt in mijn datavisualisatie.
 
 **Deze bron heb ik gebruikt bij het maken van de tooltip:** 
 - https://wattenberger.com/blog/d3-interactive-charts
+
 Eerst begin je met het aanmaken van een div met een id "tooltip" Als je deze hebt aangemaakt kun je die selecteren in javascript en kun je ermee gaan werken.
 ```js
 const tooltip = d3.select("#tooltip")
