@@ -8,6 +8,10 @@ verschillende ideeen die in me op kwamen:
 
 Eigenlijk leek mij de ruilmiddelen het meest interessantst om iets mee te gaan doen. De collectie van de ruilmiddelen bevat bijna 7000 objecten en is best wel belangrijk in de geschiedenis van handel. In traditionele samenlevingen was 'geld' niet het algemeen geldige waardemiddel, dat het in de moderne economie is. Men gebruikte voor verschillende doeleinden verschillende ruilmiddelen. Het lijkt me interessant om door middel van een datavisualisatie te laten zien waar de ruilmiddelen het meest voor kwamen.
 
+De interactie die ik wil gaan toevoegen is een tooltip en een update aan de bar chart. De tooltip lijkt me goed om toe te voegen omdat je als bezoeker van het museum niet echt een idee hebt van wat er allemaal in ruilmiddelen zit. In de tooltip krijg je bij elke categorie nu een afbeelding te zien van een voorwerp uit de categorie. Zo krijg je een goed beeld van wat bijvoorbeeld 'stenengeld' is. 
+
+De update die ik ook wil toevoegen moet ervoor zorgen dat je nog een beter beeld krijgt van de ruilmiddelen, doordat je in de categorie 'munten' weer verder kan klikken en je een nieuwe bar krijgt met de ruilmiddelen die alleen binnen de munten vallen. Zo krijg je een beter overzicht.
+
 Vervolgens heb ik een onderwerp gekozen welke mij het meest interessants lijkt om uit te werken. Hiervan ben ik verschillende versies van gaan schetsen. 
 ![schets concept](images/schets1.png)
 ![schets concept](images/schets2.png)
@@ -29,8 +33,10 @@ Lees [Data uit sparql](https://github.com/emmaoudmaijer/frontend-data/wiki/Data-
  ![datavisualisatie](images/bloggif_5dde7dd9700e8.gif)
 De datavisualisatie
 
-![datavisualisatie](images/uitwerking-kopie.png)
- ![datavisualisatie](images/uitwerking2-kopie.png)
+Beginscherm bar chart:
+![datavisualisatie](images/uitwerking1.png)
+Als je klikt op munten kom je hier, een categorie verder:
+![datavisualisatie](images/uitwerking2-kopie.png)
 
  Om meer te weten over wat ik per dag heb gedaan zie: 
  * [Week 1](https://github.com/emmaoudmaijer/functional-programming/wiki/Week1-Functional-programming)

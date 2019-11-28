@@ -39,7 +39,7 @@ WHERE {
 } GROUP BY ?cat ?catLabel
 `
 ```
-Ik haal hier de subcategorie op bij de ruilmiddelen die vallen onder geld. Zo heb ik 7 categorieën overgehouden met daarbinnen de ruilmiddelen. Deze query ga ik omzetten naar json in een functie zodat ik de waardes en categorieën kan gebruiken
+Ik haal hier de subcategorie op bij de ruilmiddelen die vallen onder geld. Zo heb ik 7 categorieën overgehouden met daarbinnen de ruilmiddelen. Deze query ga ik omzetten naar json in een functie zodat ik de waardes en categorieën kan gebruiken. Ik heb de query zo geschreven dat er geen lege waardes in de data voor komen en de console geeft dan ook precies terug wat ik zou willen, namelijk een foto, elke category van ruilmiddelen uit de eerste rang en de waarde van hoeveel ruilmiddelen er binnen die categorie in de collectie aanwezig zijn.
 
 ```js
 function Ruilmiddelperland() {
@@ -54,7 +54,7 @@ function Ruilmiddelperland() {
 						foto: result.afbSample.value
 					}
 				})
-				//console.log(foto)
+      console.log(newResults)
 			bouwViz(newResults)
 		})
 }
@@ -150,3 +150,31 @@ Voor nu is dit de query waar de visualisatie mee begint, want dit zijn de subcat
 		  Ruilmiddelperland()
 		})
 ```
+
+Je kan dit ook met enter, update en remove doen in d3.
+
+```js
+var circles = svg.selectAll("circle")
+    .data(data)
+  .enter().append("circle");
+```
+Data verwijderen doe je met remove
+
+```js
+d3.selection.data(...).exit().remove()
+```
+Het onderste stukje code selecteert hier alle paragraph elementen en bindt er 5 gegevens uit de data aan vast. Wanneer je de enter-selectie selecteert, krijg je het place holder element voor het data-element nummer 5.
+
+```js
+d3.select("body").selectAll("p")
+    .data([1, 2, 3, 4])
+  .enter().append("p")
+    .attr("id", function(d) { return "p_"+d; });
+
+var dataSelection = d3.select("body")
+    .selectAll("p")
+    .data([1, 2, 3, 4, 5]);
+
+dataSelection.enter();
+```
+Bron: https://www.dashingd3js.com/lessons/d3-basic-general-update-pattern
