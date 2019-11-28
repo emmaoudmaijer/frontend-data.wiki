@@ -30,6 +30,8 @@ const tooltip = d3.select("#tooltip")
 	tooltip
 		.style("opacity", 0) //hover loslaten , geen opacity
 ```
+En als je de tooltip dan een beetje style mee geeft krijg je dit:
+![uitwerking](images/uitwerking2-kopie.png)
 ### Scale 
 
 De schaal in mijn visualisatie is een belangrijk punt. Je hebt verschillende soorten scales die je kan gebruiken bij een visualisatie. Dit was een punt waar ik zeker over na moest denken aangezien ik heel veel verschillende waardes in mijn data heb. 1 waarde van meer dan 6000 en 1 waarde van 1 bijvoorbeeld. Dit ziet er gek uit als je de visualisatie zo laat zien. Dan valt de waarde met 1, helemaal weg. Om de visualisatie overzichtelijker te maken heb ik scaleLinear vervangen door scaleSqrt, waardoor je dus nu in de visualisatie veel duidelijker ziet hoeveel ruilmiddelen er nou per categorie in de collectie zitten.
