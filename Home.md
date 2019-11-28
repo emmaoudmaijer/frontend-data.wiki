@@ -1,4 +1,4 @@
-
+![Uitwerking](images/uitwerking1.png)
 ### Inleiding:
 
 6 weken lang zitten wij, studenten van de HvA CMD in Leiden om te werken voor de opdrachtgever Cindy Zalm van het Nationaal museum voor wereldculturen. Tijdens de kick-off in het Tropenmuseum werd ons duidelijk wat wij mochten gaan door voor dit project. 
@@ -8,7 +8,7 @@ Wij krijgen in de 6 weken 3 verschillende vakken, die elk 2 weken duren en waari
 De laatste twee weken zijn voor het vak Front-end data. Hiervoor hebben we een nieuwe opdracht gekregen van het NMWC:
 > Begin 2020 opent in het Tropenmuseum een kleine vaste opstelling over de missie en het DNA van het Tropenmuseum. Met een combinatie van objecten, maquette en graphics vertellen we over de koloniale oorsprong van het instituut en over onze collectie. Deze tentoonstelling wil op laagdrempelige en speelse manier duidelijk maken waar onze collectie uit bestaat. 
 
-In het kort: We mogen aan de datavisualisatie die we al gemaakt hadden, een nuttige interactie toevoegen om je visualisatie sterker te maken. De interactie moet wel nuttig zijn en er moet data worden veranderd.
+In het kort: We mogen aan de datavisualisatie die we al gemaakt hadden, een nuttige interactie toevoegen om je visualisatie sterker te maken. De interactie moet wel nuttig zijn en er moet data worden veranderd. Ook moet de data kunnen veranderen.
 
 Om meer te weten over mijn concept en het proces zie: [Concept](https://github.com/emmaoudmaijer/frontend-data/wiki/Concept-en-proces)
 
