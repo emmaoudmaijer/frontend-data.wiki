@@ -54,7 +54,7 @@ Bij de scalesqrt verhoog je de waarde naar de exponent van de schaal (d ^ expone
 
 #### Scale aanpassing
 Als je op de category munten klikt dan wordt de data geupdate. De schaal veranderd dan automatisch mee naar de op dat moment hoogste waarde. Op het eerste scherm is dat bijna 7000 maar op dit scherm zoals je kunt zien is dat maar 240.
-![scaleaanpassing](images/uitwerking.png)
+![scaleaanpassing](images/uitwerking-kopie.png)
 
 Om te zorgen dat de schaal altijd goed mee gaat met de hoogste value heb ik dit regeltje in mijn code gezet:
 ```js
