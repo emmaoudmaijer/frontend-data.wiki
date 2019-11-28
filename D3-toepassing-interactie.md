@@ -4,7 +4,7 @@ Ik heb een aantal interacties/animaties verwerkt in mijn datavisualisatie.
 - Ik heb een tooltip gemaakt waarin je een foto krijgt te zien van een object van de categorie waar je op dat moment met de muis overheen gaat. Zo krijg je als bezoeker een idee van wat voor objecten er allemaal in ruilmiddelen zitten. 
 - Ik heb een Hover en een lijn gemaakt die de visualisatie nog duidelijker maken
 - Ik heb de bar chart gesorteerd van grootste value naar kleinste
-- 
+
 ### Tooltip opzet
 ![voorbeeld](images/example.png)
 **Deze bron heb ik gebruikt bij het maken van de tooltip:** 
