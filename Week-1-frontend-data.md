@@ -4,7 +4,7 @@ Vandaag ben ik bezig geweest met het bedenken van een concept voor het nieuwe pr
 De update die ik ook wil toevoegen moet ervoor zorgen dat je nog een beter beeld krijgt van de ruilmiddelen, doordat je in de categorie 'munten' weer verder kan klikken en je een nieuwe bar krijgt met de ruilmiddelen die alleen binnen de munten vallen. Zo krijg je een beter overzicht.
 
 ### Dinsdag - Data & tooltip
-Dinsdag ben ik vooral bezig geweest met kijken naar welke data ik nog meer nodig heb voor mijn concept. Ik wil een clickable bar chart maken waarmee je een categorie verder kan klikken als je op 1 bar klikt. Hiervoor heb ik dus nog een query nodig die alle subcategorien van de ruilmiddelen binnen haalt. De eerste query heb ik al, over de sub categorie van alle ruilmiddelen 
+Dinsdag ben ik vooral bezig geweest met kijken naar welke data ik nog meer nodig heb voor mijn concept. Ik wil een clickable bar chart maken waarmee je een categorie verder kan klikken als je op 1 bar klikt. Hiervoor heb ik dus nog een query nodig die alle subcategoriën van de ruilmiddelen binnen haalt. De eerste query heb ik al, over de sub categorie van alle ruilmiddelen 
 
 ```js
 `
@@ -38,7 +38,7 @@ Verder ben ik vandaag ook begonnen met het maken van de tooltip, ik heb veel fil
 
 ### Woensdag - Tooltip en sparql query 
 
-Vandaag heb ik een nieuwe query gemaakt die elke subcategorie van de normale categorieen ophaalt.
+Vandaag heb ik een nieuwe query gemaakt die elke subcategorie van de normale categorieën ophaalt.
 ```js
 `
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
@@ -65,7 +65,7 @@ WHERE {
 } GROUP BY ?cat ?catLabel
 `
 ```
-Deze query is bijna hetzelfde als de eerste query van de eerste categorieen, alleen is de termmaster anders, omdat ik natuurlijk een categorie lager zit. Deze query ga ik proberen samen te voegen met de andere, zodat ik in mijn javascript bestand maar 1 query heb om mee te werken dat lijkt mij makkelijker.
+Deze query is bijna hetzelfde als de eerste query van de eerste categorieën, alleen is de termmaster anders, omdat ik natuurlijk een categorie lager zit. Deze query ga ik proberen samen te voegen met de andere, zodat ik in mijn javascript bestand maar 1 query heb om mee te werken dat lijkt mij makkelijker.
 
 Verder ben ik verder gaan werken aan mijn tooltip en deze verder uitgewerkt, hij staat er nu, maar moet alleen nog goed gestyled worden. Om te zien hoe ik de tooltip heb gemaakt, zie [Interactie toepassing d3](https://github.com/emmaoudmaijer/frontend-data/wiki/D3-toepassing-interactie)
 

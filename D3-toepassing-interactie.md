@@ -43,7 +43,7 @@ let yScale = d3.scaleLinear()
 ```
 ![linearscale](images/linear.png)
 ```js
-let yScale = d3.scaleSqrt() //scaleSqrt toegevoegd omdat de data te ver uit elkaar lag, om zo een beter overzicht te geven
+let yScale = d3.scaleSqrt() //scaleSqrt toegevoegd omdat de data te ver uit elkaar lag, om zo een beter overzicht te geven.
 		.exponent(0.5)
 		.range([height, 0])
 		.domain([0, d3.max(results.map((s) => s.value))]).nice()
