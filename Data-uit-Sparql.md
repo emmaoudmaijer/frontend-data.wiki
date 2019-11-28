@@ -93,7 +93,7 @@ WHERE {
 ```
 Nu heb ik dus twee queries. Deze kloppen beide, maar in mijn script is het netter als je deze kunt samenvoegen in 1 query, aangezien de queries bijna hetzelfde zijn behalve de termmaster en de categorieën. Om dit te realiseren heb ik de query uit elkaar gehaald zodat je drie variabelen hebt die de query maken, en zodat het middelste deel van de query kan aanpassen zodat ik de regel kan vervangen die anders is. 
 
-console:
+**console:**
 ![console](images/console2.png)
 
 ```js
