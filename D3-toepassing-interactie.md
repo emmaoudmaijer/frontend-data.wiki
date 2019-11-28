@@ -20,10 +20,17 @@ const tooltip = d3.select("#tooltip")
 			+ "<p>Items in de collectie:</p>" + (actual.value) + " Items"
 		].join(" ")) //waardes meegeven aan de tooltip
 ```
+Dit heb ik gezet in de mouseenter functie, zodat de tooltip alleen verschijnt als je met de muis op een bar komt. In de tooltip geef ik als html mee dat je de category, value en foto moet laten zien.
 
+Als je de tooltip weer wilt laten verdwijnen als je met je muis van de bar af gaat, zet je dit regeltje code in je mouseleave functie:
+```js
+const tooltip = d3.select("#tooltip")
+	tooltip
+		.style("opacity", 0) //hover loslaten , geen opacity
+```
 ### Scale 
-De schaal in mijn visualisatie is een belangrijk punt. Je hebt verschillende soorten scales die je kan gebruiken bij een visualisatie. Dit was een punt waar ik zeker over na moest denken aangezien ik heel veel verschillende waardes in mijn data heb. 1 waarde van meer dan 6000 en 1 waarde van 1 bijvoorbeeld. Dit ziet er gek uit als je de visualisatie zo laat zien. Dan valt de waarde met 1, helemaal weg. Om de visualisatie overzichtelijker te maken heb ik scaleLinear vervangen door scaleSqrt, waardoor je dus nu in de visualisatie veel duidelijker ziet hoeveel ruilmiddelen er nou per categorie in de collectie zitten.
 
+De schaal in mijn visualisatie is een belangrijk punt. Je hebt verschillende soorten scales die je kan gebruiken bij een visualisatie. Dit was een punt waar ik zeker over na moest denken aangezien ik heel veel verschillende waardes in mijn data heb. 1 waarde van meer dan 6000 en 1 waarde van 1 bijvoorbeeld. Dit ziet er gek uit als je de visualisatie zo laat zien. Dan valt de waarde met 1, helemaal weg. Om de visualisatie overzichtelijker te maken heb ik scaleLinear vervangen door scaleSqrt, waardoor je dus nu in de visualisatie veel duidelijker ziet hoeveel ruilmiddelen er nou per categorie in de collectie zitten.
 
 ```js
 let yScale = d3.scaleLinear()
@@ -38,16 +45,20 @@ let yScale = d3.scaleSqrt() //scaleSqrt toegevoegd omdat de data te ver uit elka
 		.domain([0, d3.max(results.map((s) => s.value))]).nice()
 ```
 ![sqrtscale](images/uitwerking1.png)
+
+Bij de scalesqrt verhoog je de waarde naar de exponent van de schaal (d ^ exponent).
+
 **Bron:** https://www.d3indepth.com/scales/
 
 ### Sorteren op values bar chart
 
+Ik wilde graag mijn bar chart sorteren van hoogste waarde naar laagste, omdat je zo een beter overzicht krijgt in je bar chart en je deze makkelijk kunt aflezen. Ik sorteer dus de data die in mijn results zitten en gebruik vervolgens de functie van d3 'descending' om de waardes op volgorde te zetten.
 ```js
 results.sort(function(a, b) {
 		return d3.descending(a.value, b.value)
 	})
-
 ```
+
 ### Lijn boven bar chart maken
 ```js
 line = chart.append('line')
@@ -58,6 +69,7 @@ line = chart.append('line')
 		.attr('y2', y)
 ```
 **Css:**
+Style van de lijn met stippels boven elke bar
 ```
 line#limit {
 	stroke: White;
@@ -65,7 +77,7 @@ line#limit {
 	stroke-dasharray: 3 6;
   }
 ```
-Bron: 
+Bronnen: 
 - https://www.d3indepth.com/scales/
 - http://www.cagrimmett.com/til/2016/04/26/responsive-d3-bar-chart.html
 - https://bl.ocks.org/EmbraceLife/677054c8f535c77ddd95485523d97fcd
