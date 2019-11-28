@@ -150,6 +150,8 @@ Voor nu is dit de query waar de visualisatie mee begint, want dit zijn de subcat
 		  Ruilmiddelperland()
 		})
 ```
+Hier remove ik de hele svg, en zet ik de nieuwe bars terug met de nieuwe data. Dit gebeurt als je op een bar klikt door de onclick functie.
+
 #### Enter en remove
 Je kan dit ook met enter, update en remove doen in d3.
 
