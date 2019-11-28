@@ -52,6 +52,17 @@ Bij de scalesqrt verhoog je de waarde naar de exponent van de schaal (d ^ expone
 
 **Bron:** https://www.d3indepth.com/scales/
 
+#### Scale aanpassing
+Als je op de category munten klikt dan wordt de data geupdate. De schaal veranderd dan automatisch mee naar de op dat moment hoogste waarde. Op het eerste scherm is dat bijna 7000 maar op dit scherm zoals je kunt zien is dat maar 240.
+![scaleaanpassing](images/uitwerking.png)
+
+Om te zorgen dat de schaal altijd goed mee gaat met de hoogste value heb ik dit regeltje in mijn code gezet:
+```js
+let yScale = d3.scaleSqrt() 
+	.domain([0, d3.max(results.map((s) => s.value))]).nice()
+```
+Nu wordt automatisch de schaal aangepast naar de hoogste waarde.
+
 ### Sorteren op values bar chart
 
 Ik wilde graag mijn bar chart sorteren van hoogste waarde naar laagste, omdat je zo een beter overzicht krijgt in je bar chart en je deze makkelijk kunt aflezen. Ik sorteer dus de data die in mijn results zitten en gebruik vervolgens de functie van d3 'descending' om de waardes op volgorde te zetten.
