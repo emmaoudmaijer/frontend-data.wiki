@@ -22,6 +22,8 @@ vandaag ben ik vooral bezig geweest met het opnieuw stijlen van de tooltip omdat
 - Update was nog niet goed toegevoegd
 
 
+
+
 ### Woensdag - data update en feedback verwerken
 
 ### Donderdag - Wiki bijwerken, laatste interacties afmaken en scale aangepast.
