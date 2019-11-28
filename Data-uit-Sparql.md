@@ -91,10 +91,10 @@ WHERE {
 } GROUP BY ?cat ?catLabel
 `
 ```
-Nu heb ik dus twee queries. Deze kloppen beide, maar in mijn script is het netter als je deze kunt samenvoegen in 1 query, aangezien de queries bijna hetzelfde zijn behalve de termmaster en de categorieën. Om dit te realiseren heb ik de query uit elkaar gehaald zodat je drie variabelen hebt die de query maken, en zodat het middelste deel van de query kan aanpassen zodat ik de regel kan vervangen die anders is. 
-
-**console:**
+**De console geeft dit terug bij deze query.** Alle waarders van elke subcategorie weer.
 ![console](images/console2.png)
+
+Nu heb ik dus twee queries. Deze kloppen beide, maar in mijn script is het netter als je deze kunt samenvoegen in 1 query, aangezien de queries bijna hetzelfde zijn behalve de termmaster en de categorieën. Om dit te realiseren heb ik de query uit elkaar gehaald zodat je drie variabelen hebt die de query maken, en zodat het middelste deel van de query kan aanpassen zodat ik de regel kan vervangen die anders is. 
 
 ```js
 const url = "https://api.data.netwerkdigitaalerfgoed.nl/datasets/ivo/NMVW/services/NMVW-09/sparql"
