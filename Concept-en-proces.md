@@ -29,9 +29,8 @@ De datavisualisatie laat zien hoeveel ruilmiddelen er zijn binnen de collectie v
 Lees [Data uit sparql](https://github.com/emmaoudmaijer/frontend-data/wiki/Data-uit-sparql) voor de samenvatting van welke data ik heb gebruikt om zo een beter beeld te krijgen van mijn concept
 
 ### Uitwerking
-
+#### De datavisualisatie
  ![datavisualisatie](images/bloggif_5dde7dd9700e8.gif)
-De datavisualisatie
 
 ### Beginscherm bar chart:
 ![datavisualisatie](images/uitwerking1.png)
