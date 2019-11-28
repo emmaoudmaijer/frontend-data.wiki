@@ -150,7 +150,7 @@ Voor nu is dit de query waar de visualisatie mee begint, want dit zijn de subcat
 		  Ruilmiddelperland()
 		})
 ```
-
+#### Enter en remove
 Je kan dit ook met enter, update en remove doen in d3.
 
 ```js
