@@ -24,3 +24,4 @@ Om meer te weten over mijn concept en het proces zie: [Concept](https://github.c
 - https://jsfiddle.net/n57ee84g/1/
 - https://www.youtube.com/watch?v=LO-8xiB3Z_Q
 - https://www.d3indepth.com/enterexit/
+- https://www.d3indepth.com/scales/

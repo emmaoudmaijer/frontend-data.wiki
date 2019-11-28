@@ -22,6 +22,9 @@ const tooltip = d3.select("#tooltip")
 ```
 
 ### Scale 
+De schaal in mijn visualisatie is een belangrijk punt. Je hebt verschillende soorten scales die je kan gebruiken bij een visualisatie. Dit was een punt waar ik zeker over na moest denken aangezien ik heel veel verschillende waardes in mijn data heb. 1 waarde van meer dan 6000 en 1 waarde van 1 bijvoorbeeld. Dit ziet er gek uit als je de visualisatie zo laat zien. Dan valt de waarde met 1, helemaal weg. Om de visualisatie overzichtelijker te maken heb ik scaleLinear vervangen door scaleSqrt, waardoor je dus nu in de visualisatie veel duidelijker ziet hoeveel ruilmiddelen er nou per categorie in de collectie zitten.
+
+
 ```js
 let yScale = d3.scaleLinear()
 		.range([height,0])
@@ -29,12 +32,13 @@ let yScale = d3.scaleLinear()
 ```
 ![linearscale](images/linear.png)
 ```js
-let yScale = d3.scaleSqrt() //scale toegevoegd omdat de data te ver uit elkaar lag, om zo een beter overzicht te geven
+let yScale = d3.scaleSqrt() //scaleSqrt toegevoegd omdat de data te ver uit elkaar lag, om zo een beter overzicht te geven
 		.exponent(0.5)
 		.range([height, 0])
 		.domain([0, d3.max(results.map((s) => s.value))]).nice()
 ```
 ![sqrtscale](images/uitwerking1.png)
+**Bron:** https://www.d3indepth.com/scales/
 
 ### Sorteren op values bar chart
 

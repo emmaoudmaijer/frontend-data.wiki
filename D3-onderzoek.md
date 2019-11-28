@@ -43,6 +43,44 @@ Je kunt je svg ook maken met alleen html:
 Zo komt die er dan uit te zien:
 ![svg](images/svg.png)
 
+### D3 Scales
+
+Scale functions zijn javascript functies die een input nemen (number, date, category) en een waarde (color, lengte) terug geven
+**Normale scale:**
+```js
+var myScale = d3.scaleLinear()
+  .domain([0, 10])
+  .range([0, 600]);
+```
+D3 maakt een functie myScale die input tussen 0 en 10 (domain) accepteert en deze toewijst aan output tussen 0 en 600 (het bereik).
+Je kan myScale gebruiken om posities te berekenen op basis van je data
+
+**scaleSqrt()**
+De schaal scaleSqrt is een speciaal geval van de vermogensschaal (waarbij k = 0,5) en is handig voor het rangschikken van cirkels per gebied (in plaats van straal). Zo krijg je een duidelijk overzicht van je visualisatie in plaats van dat alle waardes te ver uit elkaar zitten en je deze niet kunt zien.
+
+```js
+ar sqrtScale = d3.scaleSqrt ()
+   .domein ([0, 100])
+   .bereik ([0, 30]);
+
+sqrtScale (0); // geeft 0 terug
+sqrtScale (50); // retourneert 21.21 ...
+sqrtScale (100); // geeft 30 terug
+```
+
+**scaleLog()**
+Logschalen interpoleren met behulp van een logfunctie (y = m * log (x) + b) en kunnen nuttig zijn wanneer de gegevens exponentieel van aard zijn.
+```js
+var logScale = d3.scaleLog ()
+   .domein ([10, 100000])
+   .bereik ([0, 600]);
+
+logScale (10); // geeft 0 terug
+logScale (100); // retourneert 150
+logScale (1000); // geeft 300 terug
+logScale (100,000); // retourneert 600
+```
+**Bron:** https://www.d3indepth.com/scales/
 ## Canvas en SVG
 ### Verschillen
 **Svg:**
