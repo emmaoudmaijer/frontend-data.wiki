@@ -1,5 +1,3 @@
-## Week 1
-
 ### Maandag - Repo opzetten en concept bedenken.
 Vandaag ben ik bezig geweest met het bedenken van een concept voor het nieuwe project frontend-data. Ik heb besloten om verder te gaan vanuit de datavisualisatie voor het vak functional programming, waar ik dan een interactie aan toe ga voegen. De interactie die ik wil gaan toevoegen is een tooltip en een update aan de bar chart. De tooltip lijkt me goed om toe te voegen omdat je als bezoeker van het museum niet echt een idee hebt van wat er allemaal in ruilmiddelen zit. In de tooltip krijg je bij elke categorie nu een afbeelding te zien van een voorwerp uit de categorie. Zo krijg je een goed beeld van wat bijvoorbeeld 'stenengeld' is. 
 
