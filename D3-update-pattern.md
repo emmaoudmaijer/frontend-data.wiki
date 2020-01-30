@@ -1,5 +1,7 @@
 ## D3 update pattern:
 
+### Uitleg update pattern
+
 Door de data() operator toe te passen op een selectie, voeg je eerst data items en DOM-elementen met elkaar samen:
 
 ```js 
@@ -111,6 +113,29 @@ Het de bar chart is nu weer bijgewerkt tot vier bars die vier items in onze data
 
 De updatefunctie voert nu drie verschillende soorten acties uit, afhankelijk van het type selectie waartoe de dataset items behoren: Enter(), Update() of Exit(). 
 
-Bronnen:
+### Aanpassingen herkansing
+Voor Frontend-data had ik het update pattern van d3 niet toegepast en hier ook geen uitleg over geschreven. Ik begreep het update pattern niet en had deze verkeerd toegepast. 
+
+```js
+categoryBar
+		.on('click', function (actual, i, category) {
+			termMaster = `
+			<https://hdl.handle.net/20.500.11840/termmaster12596> skos:narrower ?cat .
+		  `;
+		  query = queryStart + termMaster + queryEnd;
+		  d3.select('svg').remove();
+		  var svg = d3.select("#container").append("svg").attr("width","960").attr("height", "600");
+		  inner = svg.append("g");
+		  Ruilmiddelperland()
+		})
+```
+
+Zoals je kunt zien heb ik hier de hele SVG weggehaald, deze opnieuw getekend en vervolgens de functie die de visualisatie maakt, opnieuw uitvoerd. Dit werkte wel, maar kan veel netter zonder dat je de hele svg weghaald. De update staat random ergens in de visualisatie en ook niet netjes in een functie. 
+
+### Hoe heb ik het nu zelf toegepast?
+
+Voor mijn eigen bar chart heb ik het update pattern zo goed mogelijk toe proberen te passen. Dit vond ik nog best lastig omdat het steeds niet helemaal goed ging. Eerst heb ik een update functie gemaakt waar ik deze 
+
+### Bronnen:
 - https://www.youtube.com/watch?v=IyIAR65G-GQ
 - https://medium.com/@c_behrens/enter-update-exit-6cafc6014c36
