@@ -134,7 +134,7 @@ Zoals je kunt zien heb ik hier de hele SVG weggehaald, deze opnieuw getekend en 
 
 ### Hoe heb ik het nu zelf toegepast?
 
-Voor mijn eigen bar chart heb ik het update pattern zo goed mogelijk toe proberen te passen. Dit vond ik nog best lastig omdat het steeds niet helemaal goed ging. Eerst heb ik een update functie gemaakt waar ik deze 
+Voor mijn eigen bar chart heb ik het update pattern zo goed mogelijk toe proberen te passen. Dit vond ik nog best lastig omdat het steeds niet helemaal goed ging. Eerst heb ik een update functie gemaakt die ik aanroep met een button (op dit moment nog wel). Vervolgens vervang ik de link van de huidige termaster met de nieuwe termaster waar de nieuwe data in staat. Deze plak ik tussen de query zodat ik de nieuwe query kan gebruiken als de newData in de functie runSPARQL.
 
 ```js
 function update(){
@@ -163,10 +163,9 @@ function update(){
 		.style('background-color', 'yellow')
 		.style('color', 'black')
 		.on('click', update)
-
-		
 }
 ```
+
 
 ### Bronnen:
 - https://www.youtube.com/watch?v=IyIAR65G-GQ
