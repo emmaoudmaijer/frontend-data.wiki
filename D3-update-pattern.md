@@ -134,7 +134,7 @@ Zoals je kunt zien heb ik hier de hele SVG weggehaald, deze opnieuw getekend en 
 
 ### Hoe heb ik het nu zelf toegepast?
 
-Voor mijn eigen bar chart heb ik het update pattern zo goed mogelijk toe proberen te passen. Dit vond ik nog best lastig omdat het steeds niet helemaal goed ging. Eerst heb ik een update functie gemaakt die ik aanroep met een button (op dit moment nog wel). Vervolgens vervang ik de link van de huidige termaster met de nieuwe termaster waar de nieuwe data in staat. Deze plak ik tussen de query zodat ik de nieuwe query kan gebruiken als de newData in de functie runSPARQL.
+Voor mijn eigen bar chart heb ik het update pattern zo goed mogelijk toe proberen te passen. Dit vond ik nog best lastig omdat het steeds niet helemaal goed ging. Eerst heb ik een update functie gemaakt die ik aanroep met een button. Vervolgens vervang ik de link van de huidige termaster met de nieuwe termaster waar de nieuwe data in staat. Deze plak ik tussen de query zodat ik de nieuwe query kan gebruiken als de newData in de functie runSPARQL.
 
 ```js
 function update(){
@@ -145,27 +145,57 @@ function update(){
 			newData = query 
 			console.log(newData)
 			
-			d3.select("button").remove();
-		
+      //nadat de query in de newData zit, kan ik deze data toevoegen aan de g (de bars) in de runSPARQL functie.
 			d3.selectAll("g")
 				.enter()
 				.data(runSPARQL(newData))
 
+      //Vervolgens verwijder ik de oude data die nog onder de nieuwe bars te zien zijn en verwijder ik de overbodige text.
 			d3.selectAll("g").data(results)
 				.exit().remove();
 			d3.selectAll("text")
 			.remove();
+      d3.select("button").remove();
 	}
 
-	let button = d3.select("#container").append('button')
-	button
-		.text('Algemeen contact')
-		.style('background-color', 'yellow')
-		.style('color', 'black')
+  //Ik maak een nieuwe button aan met een onclick die de update fuctie aanroept
+	let button2 = d3.select("#container").append('button')
+	button2
+		.text('Munten')
 		.on('click', update)
+    
 }
 ```
+De update functie vervangt nu de oude data met de nieuwe data. Vanaf hier moet je alleen natuurlijk ook nog terug kunnen naar alle ruilmiddelen, waar ik ook een functie voor heb geschreven.
 
+```js
+ //Ik maak een nieuwe button aan met een onclick die een nieuwe functie maakt waarmee je terug kan gaan naar alle ruilmiddelen.
+let button = d3.select("#container").append('button')
+	button
+		.text('Alle ruilmiddelen')
+		.on('click', function(){
+			termMaster = `
+			<https://hdl.handle.net/20.500.11840/termmaster12591> skos:narrower/skos:narrower ?cat .
+			 `;
+			query = queryStart + termMaster + queryEnd;
+			d3.selectAll("button").remove();
+	
+			d3.selectAll("g")
+				.enter()
+				.data(runSPARQL(query))
+
+			d3.selectAll("g").data(newData)
+				.remove();
+			d3.selectAll("text")
+			.remove();
+		})
+}
+```
+In deze functie doe ik hetzelfde als in de update functie. Ik vervang nu alleen de newData met de oude query waardoor je als je op de 'alle ruilmiddelen' button klikt, je terug gaat naar het beginscherm.
+
+Ik heb voor deze manier van updaten gekozen omdat mijn query eigenlijk al clean was toen ik ermee wilde gaan werken. De query kwam al terug als json array met een category en een value, ik hoefde deze bijvoorbeeld niet nog met rollup en nest aan te passen. Het enige wat ik moest doen is de termaster aanpassen als er nieuwe data moest komen na het klikken op een button.
+
+In de runSPARQL functie heb ik de juiste data uit de query gehaald en deze meegestuurd naar de functie die de visualisatie maakt, zodat ik bij de juiste data(results) zou komen. In de update functie hoef ik dan alleen maar de termaster uit de query te vervangen en deze meegeven aan de .data(runSPARQL(newResults)), zo voert die automatisch de nieuwe functie uit. Dit vind ik een makkelijk en snelle manier om de update uit te voeren. 
 
 ### Bronnen:
 - https://www.youtube.com/watch?v=IyIAR65G-GQ
