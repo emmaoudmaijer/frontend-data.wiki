@@ -136,6 +136,38 @@ Zoals je kunt zien heb ik hier de hele SVG weggehaald, deze opnieuw getekend en 
 
 Voor mijn eigen bar chart heb ik het update pattern zo goed mogelijk toe proberen te passen. Dit vond ik nog best lastig omdat het steeds niet helemaal goed ging. Eerst heb ik een update functie gemaakt waar ik deze 
 
+```js
+function update(){
+		termMaster = `
+			<https://hdl.handle.net/20.500.11840/termmaster12596> skos:narrower ?cat .
+			`;				
+			query = queryStart + termMaster + queryEnd;
+			newData = query 
+			console.log(newData)
+			
+			d3.select("button").remove();
+		
+			d3.selectAll("g")
+				.enter()
+				.data(runSPARQL(newData))
+
+			d3.selectAll("g").data(results)
+				.exit().remove();
+			d3.selectAll("text")
+			.remove();
+	}
+
+	let button = d3.select("#container").append('button')
+	button
+		.text('Algemeen contact')
+		.style('background-color', 'yellow')
+		.style('color', 'black')
+		.on('click', update)
+
+		
+}
+```
+
 ### Bronnen:
 - https://www.youtube.com/watch?v=IyIAR65G-GQ
 - https://medium.com/@c_behrens/enter-update-exit-6cafc6014c36
